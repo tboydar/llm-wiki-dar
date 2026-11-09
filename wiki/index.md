@@ -23,6 +23,9 @@ summary: >
 - [[wiki/concepts/rag.md]] — Retrieval-Augmented Generation
 - [[wiki/concepts/agent.md]] — LLM agent loop 與工具使用
 - [[wiki/concepts/prompt-engineering.md]] — 提示工程實務
+- [[wiki/concepts/ai-writing-tells.md]] — AI 寫作的典型特徵（tells）
+- [[wiki/concepts/humanizing-techniques.md]] — 去 AI 味的改寫技巧
+- [[wiki/concepts/ai-text-detection.md]] — AI 文字偵測的原理與侷限
 
 ### 軟體工程 / DevOps
 - _（空，等待 ingest）_
@@ -50,7 +53,7 @@ summary: >
 
 ## 🎯 Topics（聚合主題）
 
-- _（空）_
+- [[wiki/topics/de-ai-writing.md]] — 去 AI 味：辨識特徵、改寫、偵測
 
 ---
 
@@ -59,6 +62,7 @@ summary: >
 - [[wiki/tools/claude-code.md]] — Claude Code CLI
 - [[wiki/tools/windsurf.md]] — Windsurf / Cascade IDE
 - [[wiki/tools/opencode.md]] — OpenCode agentic CLI
+- [[wiki/tools/humanize-skills.md]] — 去 AI 味工具與 awesome 資源清單
 
 ---
 
