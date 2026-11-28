@@ -4,7 +4,7 @@ type: doc
 tags: [schema, reference]
 status: stable
 created: 2026-04-15
-updated: 2026-04-15
+updated: 2026-11-28
 summary: >
   所有 wiki/ 頁的 frontmatter 欄位定義、type 枚舉、status 生命週期、
   與 link 語法規則的完整說明。
@@ -21,7 +21,8 @@ summary: >
 | `project`  | `wiki/projects/`    | 進行中的事情（寫 blog、讀書計劃、side project） |
 | `topic`    | `wiki/topics/`      | 聚合多個 concept 的主題頁 |
 | `tool`     | `wiki/tools/`       | 工具速查（CLI、SDK、library） |
-| `doc`      | `docs/`             | 元文件（這種檔案） |
+| `doc`      | `docs/`、`wiki/index.md` | 元文件與索引 |
+| `source`   | `raw/<分類>/`        | 原始素材筆記（非 wiki 頁；見 `templates/source.md`） |
 
 ---
 
@@ -30,12 +31,12 @@ summary: >
 ```yaml
 ---
 title: string            # 必填。頁面標題
-type: concept|entity|project|topic|tool|doc  # 必填
+type: concept|entity|project|topic|tool|doc|source  # 必填
 tags: [string]           # 必填。至少 1 個
 status: stub|draft|stable  # 必填
 created: YYYY-MM-DD      # 必填。建立日期
 updated: YYYY-MM-DD      # 必填。最後修改日期
-sources:                 # concept/entity/topic/tool 必填，stub 可留空
+sources:                 # concept/entity/topic/tool 必填；stub 可留空，doc/source 不適用
   - raw/path/to/file.md
   - https://...
   - "conversation:2026-04-15"
@@ -67,7 +68,11 @@ stub  →  draft  →  stable
 2. **URL**：`https://arxiv.org/abs/2104.09864`
 3. **對話標記**：`conversation:YYYY-MM-DD` 或 `conversation:YYYY-MM-DD-topic`
 
-### 2.3 `related` 格式
+### 2.3 `source` 類型的額外欄位
+
+`type: source` 用在 `raw/` 下的素材筆記，描述的是來源本身，因此不填 `sources:`；改用 `source_type`、`source_url`、`author`、`date` 記錄出處。完整範例見 [templates/source.md](../templates/source.md)。
+
+### 2.4 `related` 格式
 
 ```yaml
 related:
@@ -76,9 +81,9 @@ related:
   - wiki/topics/position-encoding.md
 ```
 
-`/lint` 會檢查每個 related 是否存在。如果目標頁有對應 related 反指，會自動提示雙向連結的一致性。
+`/lint` agent command 的完整規格會檢查每個 related 是否存在，並提示雙向連結的一致性；目前 `scripts/lint.sh` 是 CI 使用的輕量檢查，尚未涵蓋 related 連結解析。
 
-### 2.4 `tags` 建議慣例
+### 2.5 `tags` 建議慣例
 
 - 小寫、連字號：`long-context`, `function-calling`
 - 中英文皆可，但**同一個概念只用一種拼法**
@@ -92,16 +97,18 @@ related:
 
 ```markdown
 詳見 [[wiki/concepts/rope.md]]
-或 [RoPE](wiki/concepts/rope.md)
+或（以位於 wiki/topics/ 的頁面為例）[RoPE](../concepts/rope.md)
 ```
 
-`[[...]]` 是 Obsidian 慣例；`[text](path)` 是標準 markdown。**兩者皆可**，但**單篇內統一**。
+`[[...]]` 是 Obsidian 慣例，路徑以 vault / repo root 為準；`[text](path)` 是標準 markdown，路徑以**目前檔案所在目錄**為準。**兩者皆可**，但**單篇內統一**。
 
 ### 3.2 引用 raw
 
 ```markdown
-根據 [raw/papers/roformer.md:42-55](raw/papers/roformer.md)，RoPE ...
+根據 [raw/papers/roformer.md:42-55](../../raw/papers/roformer.md)，RoPE ...
 ```
+
+（上例以位於 `wiki/concepts/` 的頁面為例；實際層級不同時，`../` 數量也要跟著調整。）
 
 ### 3.3 引用外部 URL
 
@@ -169,4 +176,4 @@ summary: >
 
 ## 7. Lint 規則索引
 
-完整規則見 [.claude/commands/lint.md](../.claude/commands/lint.md)。
+完整 agent 檢查規格見 [.claude/commands/lint.md](../.claude/commands/lint.md)；CI 實際執行的輕量腳本是 [scripts/lint.sh](../scripts/lint.sh)。

@@ -4,7 +4,7 @@ type: doc
 tags: [onboarding, tutorial, howto]
 status: stable
 created: 2026-04-15
-updated: 2026-04-15
+updated: 2026-11-28
 summary: >
   從 clone 到第一次成功 /ingest 的 5 分鐘上手指南，含四款 agent 工具的對應指令。
 ---
@@ -114,7 +114,10 @@ agent 應該會：
 ## 常見問題
 
 ### Q: agent 動了 `raw/` 下的檔案怎麼辦？
-A: 嚴重違反 schema。重新強調 `CLAUDE.md §5` 的規則：**raw/ 唯讀**。最壞情況 `git checkout raw/`。
+A: 嚴重違反 schema。重新強調 `CLAUDE.md §5` 的規則：**raw/ 唯讀**。最壞情況 `git restore raw/`。
+
+### Q: 我把 `/ingest` 打進 terminal，為什麼沒有反應？
+A: `/ingest`、`/query`、`/lint` 是 **agent 對話裡的指令**，不是 shell command。請先啟動 Claude Code / OpenCode / Codex / Windsurf，再在 agent 對話中輸入；本機 shell 只有 `./scripts/lint.sh` 這個輕量檢查腳本。
 
 ### Q: `/ingest` 沒有 slash command 支援的工具怎麼辦？
 A: 把 `.claude/commands/ingest.md` 的內容當 prompt 複製貼上，或直接說：「依照 .claude/commands/ingest.md 的步驟處理 raw/inbox/xxx.md」。

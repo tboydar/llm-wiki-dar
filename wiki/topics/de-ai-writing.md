@@ -4,7 +4,7 @@ type: topic
 tags: [de-ai, writing, humanize, ai-detection, llm]
 status: stable
 created: 2026-05-27
-updated: 2026-05-27
+updated: 2026-11-28
 sources:
   - raw/inbox/de-ai/wikipedia-signs-of-ai-writing.md
   - raw/inbox/de-ai/word-frequency-research.md
@@ -33,7 +33,7 @@ summary: >
 
 ## 為什麼會有「AI 味」？
 
-根本原因是 [regression to the mean（回歸平均）](wiki/concepts/ai-writing-tells.md)：
+根本原因是 [regression to the mean（回歸平均）](../concepts/ai-writing-tells.md)：
 LLM 用統計猜下一個字，傾向產出對最多情況都適用的最可能結果，因此把具體、罕見、
 細膩的事實，換成通用、正面、聽起來重要的描述。結果是文字同時變得**更不具體**又
 **更誇大**——這正是「AI 味」的來源，也是最可靠的偵測線索

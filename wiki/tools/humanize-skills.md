@@ -4,7 +4,7 @@ type: tool
 tags: [de-ai, humanize, tools, awesome, agent-skill]
 status: stable
 created: 2026-05-27
-updated: 2026-05-27
+updated: 2026-11-28
 sources:
   - raw/inbox/de-ai/awesome-humanize-tools.md
   - https://github.com/harshaneel/humanize
@@ -88,4 +88,4 @@ cd humanize && ./install.sh all
 
 ## 參考
 
-- 素材：[raw/inbox/de-ai/awesome-humanize-tools.md](raw/inbox/de-ai/awesome-humanize-tools.md)
+- 素材：[raw/inbox/de-ai/awesome-humanize-tools.md](../../raw/inbox/de-ai/awesome-humanize-tools.md)

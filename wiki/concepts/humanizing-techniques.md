@@ -4,7 +4,7 @@ type: concept
 tags: [de-ai, humanize, writing, editing, llm]
 status: stable
 created: 2026-05-27
-updated: 2026-05-27
+updated: 2026-11-28
 sources:
   - raw/inbox/de-ai/awesome-humanize-tools.md
   - raw/inbox/de-ai/wikipedia-signs-of-ai-writing.md
@@ -106,4 +106,4 @@ paraphrase、用 base model 重寫、以及人工編輯——詳見 [[wiki/conce
 
 - [blader/humanizer SKILL.md](https://github.com/blader/humanizer/blob/main/SKILL.md)
 - [harshaneel/humanize](https://github.com/harshaneel/humanize)
-- 素材：[raw/inbox/de-ai/awesome-humanize-tools.md](raw/inbox/de-ai/awesome-humanize-tools.md)
+- 素材：[raw/inbox/de-ai/awesome-humanize-tools.md](../../raw/inbox/de-ai/awesome-humanize-tools.md)

@@ -4,7 +4,7 @@ type: concept
 tags: [de-ai, ai-detection, gptzero, stylometry, llm]
 status: stable
 created: 2026-05-27
-updated: 2026-05-27
+updated: 2026-11-28
 sources:
   - raw/inbox/de-ai/awesome-humanize-tools.md
   - raw/inbox/de-ai/wikipedia-signs-of-ai-writing.md
@@ -82,4 +82,4 @@ Grammarly、Originality.ai、GPTZero 的分類器部分。
 
 - [Russell et al. 2025 (ACL) — arXiv:2501.15654](https://aclanthology.org/2025.acl-long.267/)
 - [Dugan et al. 2024 (ACL) RAID — arXiv:2405.07940](https://aclanthology.org/2024.acl-long.674)
-- 素材：[raw/inbox/de-ai/awesome-humanize-tools.md](raw/inbox/de-ai/awesome-humanize-tools.md)
+- 素材：[raw/inbox/de-ai/awesome-humanize-tools.md](../../raw/inbox/de-ai/awesome-humanize-tools.md)

@@ -90,4 +90,4 @@ wiki/index.md       +1 項
 
 - **一次 ingest 一個檔案**比一次整個 inbox 好，更不容易漏
 - **大檔案**（> 5000 行）先摘要，存到 `wiki/tools/` 或 `wiki/topics/`，不要硬塞進 concept
-- **PDF / EPUB** 先用 `/convert-to-md` 轉成 markdown 再 ingest
+- **PDF / EPUB** 先自行轉成 markdown 再 ingest

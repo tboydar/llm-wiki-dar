@@ -4,7 +4,7 @@ type: concept
 tags: [de-ai, ai-detection, writing, llm]
 status: stable
 created: 2026-05-27
-updated: 2026-05-27
+updated: 2026-11-28
 sources:
   - raw/inbox/de-ai/wikipedia-signs-of-ai-writing.md
   - raw/inbox/de-ai/word-frequency-research.md
@@ -115,4 +115,4 @@ LLM 用統計方式猜下一個字，傾向產出「對最多情況都適用」�
 ## 參考資料
 
 - [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
-- 素材：[raw/inbox/de-ai/wikipedia-signs-of-ai-writing.md](raw/inbox/de-ai/wikipedia-signs-of-ai-writing.md)
+- 素材：[raw/inbox/de-ai/wikipedia-signs-of-ai-writing.md](../../raw/inbox/de-ai/wikipedia-signs-of-ai-writing.md)

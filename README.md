@@ -12,6 +12,16 @@
 
 ---
 
+## 功能亮點
+
+- **raw / wiki 嚴格分層**：原始素材唯讀、編譯後的 wiki 可寫，能用 git diff 追蹤每次編譯結果。
+- **多 agent 共用一份規範**：Claude Code、OpenCode、Codex、Windsurf、Copilot 等工具各自有入口，但核心 schema 一致。
+- **可追溯的知識頁**：每頁都有 frontmatter、summary、sources 與狀態欄位，降低 agent 無來源補完內容的風險。
+- **內建基本健檢**：`scripts/lint.sh` 與 GitHub Actions 會檢查 frontmatter、欄位枚舉、頁面長度與 sources 欄位是否填寫。
+- **Obsidian-ready**：repo 內含最小 `.obsidian/` 設定，可直接把整個目錄當 vault 開啟。
+
+---
+
 ## 為什麼不是 RAG？
 
 RAG 每次查詢都從原始文件**重新派生**答案；LLM Wiki 則是讓 agent 把原始資料「**編譯**」成一份持續累積、互相連結的 markdown 知識樹。
@@ -91,9 +101,10 @@ opencode                     # 讀 AGENTS.md
 # 或
 windsurf .                   # 讀 .windsurfrules
 
-# 3. 丟素材進 raw/inbox/ 然後執行 /ingest
-cp ~/Downloads/some-paper.pdf raw/inbox/
-# 接著在 agent 裡：/ingest raw/inbox/some-paper.pdf
+# 3. 丟素材進 raw/inbox/，然後在 agent 對話中執行 /ingest
+cp ~/Downloads/some-note.md raw/inbox/
+# 接著在 agent 對話中輸入（不是 shell）：
+# /ingest raw/inbox/some-note.md
 ```
 
 ---
@@ -129,6 +140,21 @@ cp ~/Downloads/some-paper.pdf raw/inbox/
 
 ---
 
+## 本機驗證
+
+這個 repo 沒有程式套件依賴；只需要 bash 與常見 Unix 工具即可跑基本健檢：
+
+```bash
+./scripts/lint.sh wiki/
+./scripts/lint.sh docs/
+```
+
+- exit code `0`：全部通過
+- exit code `1`：有錯誤（CI 會失敗）
+- exit code `2`：只有警告；CI 對 `docs/` 會視為通過，對 `wiki/` 仍會失敗
+
+---
+
 ## 設計哲學
 
 - **LLM 是編譯器**：原料進、結構化知識出
@@ -150,6 +176,12 @@ cp ~/Downloads/some-paper.pdf raw/inbox/
 
 ---
 
+## 貢獻
+
+想把這個 repo 當個人知識庫使用時，直接 fork 即可，不需要把個人內容 PR 回來。修正 scaffold、schema、lint 腳本或文件的貢獻則歡迎提出；細節見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+---
+
 ## License
 
-MIT
+[MIT](LICENSE)

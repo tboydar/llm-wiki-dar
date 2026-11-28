@@ -48,9 +48,8 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 sources:
   - "conversation:YYYY-MM-DD"
-  - wiki/concepts/...（用到的 wiki 頁）
 related:
-  - ...
+  - wiki/concepts/...（用到的 wiki 頁）
 summary: >
   這次思考的核心問題與暫時結論。
 ---

@@ -4,15 +4,16 @@
 # 用法：
 #   ./scripts/lint.sh              # 檢查 wiki/
 #   ./scripts/lint.sh docs/        # 檢查 docs/
-#   ./scripts/lint.sh --fix        # 自動修 updated 欄位（TODO）
 #
-# 檢查項目：
-#   1. frontmatter 存在且可解析
+# 檢查項目（目前實作）：
+#   1. frontmatter 存在（第一行為 ---）
 #   2. 必填欄位：title, type, tags, status, created, updated, summary
 #   3. type 在允許枚舉內
 #   4. status 在允許枚舉內
 #   5. 每頁 ≤ 400 行
-#   6. related 連結目標存在
+#   6. 非 stub / 非 doc 頁的 sources 不為空
+#
+# 尚未實作：related 連結檢查、正文連結檢查、--fix 自動修復
 #
 # Exit code：
 #   0 — 全數通過
